@@ -1,0 +1,341 @@
+{
+  "derivation_traces": [
+    {
+      "field": "confidence_floor",
+      "formula": "max(floor_by_tier, 1.0 - ece * tier_multiplier)",
+      "inputs": {
+        "brier_score": 0.24898,
+        "ece": 0.008156,
+        "risk_tier": "MODERATE"
+      },
+      "intermediate_steps": [
+        "raw = 1.0 - 0.008156 * 3 = 0.975532",
+        "floor_by_tier = 0.50",
+        "max(floor, raw) = 0.975532",
+        "capped at 0.80 -> 0.800000"
+      ],
+      "output": 0.8,
+      "rationale": "ECE=0.008156 with 3x multiplier. Excellent calibration allows high confidence floor"
+    },
+    {
+      "field": "max_position_pct",
+      "formula": "min(edge / 1.0 * kelly_fraction, position_cap)",
+      "inputs": {
+        "accuracy": 0.5146,
+        "karma_net": 0.003552,
+        "risk_tier": "MODERATE"
+      },
+      "intermediate_steps": [
+        "edge = accuracy - 0.50 = 0.5146 - 0.50 = 0.0146",
+        "kelly = edge / 1.0 = 0.0146",
+        "fractional_kelly = 0.0146 * 0.50 = 0.007300",
+        "cap = min(0.007300, 0.10) = 0.0073"
+      ],
+      "output": 0.0073,
+      "rationale": "Positive edge 0.0146 supports Kelly sizing. Half-Kelly = 0.0073, capped at 0.10."
+    },
+    {
+      "field": "drift_check_interval_hours",
+      "formula": "min(tier_drift, signal_cadence * 4)",
+      "inputs": {
+        "risk_tier": "MODERATE",
+        "signal_cadence_hours": 0.25
+      },
+      "intermediate_steps": [
+        "signal_cadence < 1h, using tier default = 12h"
+      ],
+      "output": 12,
+      "rationale": "High-frequency producer (cadence=0.25h). Using tier default 12h."
+    },
+    {
+      "field": "freshness_max_hours",
+      "formula": "min(tier_freshness, signal_cadence * 16)",
+      "inputs": {
+        "risk_tier": "MODERATE",
+        "signal_cadence_hours": 0.25
+      },
+      "intermediate_steps": [
+        "signal_cadence < 1h, using tier default = 24h"
+      ],
+      "output": 24,
+      "rationale": "High-frequency producer (cadence=0.25h). Using tier default 24h."
+    },
+    {
+      "field": "symbol_filter",
+      "formula": "include if accuracy >= floor AND n >= min_n, else exclude",
+      "inputs": {
+        "min_per_symbol_n": 50,
+        "risk_tier": "MODERATE",
+        "symbol_accuracy_floor": 0.48,
+        "symbol_coverage": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "LINK"
+        ]
+      },
+      "intermediate_steps": [
+        "BTC: acc=0.5132 >= 0.48, n=532 >= 50 -> INCLUDE",
+        "ETH: acc=0.5226 >= 0.48, n=532 >= 50 -> INCLUDE",
+        "SOL: acc=0.4962 >= 0.48, n=532 >= 50 -> INCLUDE",
+        "LINK: acc=0.5263 >= 0.48, n=532 >= 50 -> INCLUDE"
+      ],
+      "output": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "LINK"
+      ],
+      "rationale": "All 4 symbols pass MODERATE tier filter."
+    },
+    {
+      "field": "escalation_policy",
+      "formula": "direct mapping from risk tier",
+      "inputs": {
+        "risk_tier": "MODERATE"
+      },
+      "intermediate_steps": [
+        "MODERATE -> MANUAL_REVIEW",
+        "alert_channels = ['webhook']"
+      ],
+      "output": "MANUAL_REVIEW",
+      "rationale": "MODERATE tier maps to MANUAL_REVIEW escalation with 1 alert channels."
+    },
+    {
+      "field": "accuracy_floor",
+      "formula": "clamp(lower_ci * ci_multiplier, 0.30, 0.60)",
+      "inputs": {
+        "accuracy_ci_multiplier": 0.95,
+        "lower_ci": 0.4967,
+        "risk_tier": "MODERATE"
+      },
+      "intermediate_steps": [
+        "raw = lower_ci * ci_multiplier = 0.4967 * 0.95 = 0.4719",
+        "clamped to [0.30, 0.60] = 0.4719"
+      ],
+      "output": 0.4719,
+      "rationale": "Accuracy floor derived from lower CI (0.4967) scaled by 0.95 for MODERATE tier."
+    },
+    {
+      "field": "integration_mode",
+      "formula": "direct mapping from risk tier",
+      "inputs": {
+        "risk_tier": "MODERATE"
+      },
+      "intermediate_steps": [
+        "MODERATE -> AUTOMATED"
+      ],
+      "output": "AUTOMATED",
+      "rationale": "MODERATE tier uses AUTOMATED integration mode."
+    }
+  ],
+  "generated_config": {
+    "confidence_floor": 0.8,
+    "consumer_id": "sendoeth_moderate_consumer",
+    "display_name": "Auto-generated config for sendoeth (MODERATE)",
+    "integration_mode": "AUTOMATED",
+    "max_position_pct": 0.0073,
+    "monitoring_preferences": {
+      "accuracy_floor": 0.4719,
+      "alert_channels": [
+        "webhook"
+      ],
+      "drift_check_interval_hours": 12,
+      "escalation_policy": "MANUAL_REVIEW",
+      "freshness_max_hours": 24
+    },
+    "protocol_version": "1.0.0",
+    "risk_tolerance": "MODERATE",
+    "symbol_filter": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "LINK"
+    ],
+    "target_producers": [
+      "sendoeth"
+    ]
+  },
+  "hash_chain": {
+    "algorithm": "SHA-256",
+    "artifact_hashes": [
+      {
+        "hash": "7354bfec5785f10c3edd06c74e1166eb5bf049b5d7c4aa092065c253d8d56f68",
+        "name": "producer_manifest"
+      }
+    ],
+    "chain_length": 1,
+    "previous_report_hash": null,
+    "report_hash": "659d7b0e5a15f9c3e36546b8ea9c17e9ef4cd64effcbe681fac71599f4a4a61d"
+  },
+  "limitations": [
+    {
+      "bias_direction": "OVERSTATED_READINESS",
+      "bias_magnitude": "MODERATE",
+      "description": "Thresholds derived from stored manifests, not live producer data. Actual endpoint availability, latency, and rate limits not verified.",
+      "id": "L01_OFFLINE_DERIVATION"
+    },
+    {
+      "bias_direction": "UNDERSTATED_RISK",
+      "bias_magnitude": "LOW",
+      "description": "Config targets a single producer. Multi-producer deployments may need different threshold settings and cross-correlation analysis.",
+      "id": "L02_SINGLE_PRODUCER"
+    },
+    {
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "MODERATE",
+      "description": "Position sizing uses simplified Kelly criterion at even money odds. Full Kelly requires win/loss magnitude distributions not available in manifest.",
+      "id": "L03_KELLY_SIMPLIFIED"
+    },
+    {
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "LOW",
+      "description": "Per-symbol accuracy is backward-looking. Symbol that was weak historically may improve, and strong symbols may degrade.",
+      "id": "L04_SYMBOL_EXCLUSION_HINDSIGHT"
+    },
+    {
+      "bias_direction": "OVERSTATED_READINESS",
+      "bias_magnitude": "LOW",
+      "description": "Readiness round-trip is an internal reimplementation, not an independent verification by a separate tool. Check logic may diverge from upstream.",
+      "id": "L05_ROUND_TRIP_SELF_CHECK"
+    },
+    {
+      "bias_direction": "OVERSTATED_READINESS",
+      "bias_magnitude": "MODERATE",
+      "description": "Confidence floor heavily depends on ECE quality. If ECE is unreliable due to small sample or bin clustering, derived floor may be inappropriate.",
+      "id": "L06_CALIBRATION_DEPENDENCY"
+    },
+    {
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "LOW",
+      "description": "Risk tiers are network-standard defaults, not calibrated per-consumer. Individual risk preferences, portfolio constraints, and correlation exposures not captured.",
+      "id": "L07_RISK_TIER_GENERIC"
+    },
+    {
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "MODERATE",
+      "description": "Producer metrics reflect a snapshot. Accuracy, calibration, and trust scores may change after config generation. Periodic re-generation recommended.",
+      "id": "L08_POINT_IN_TIME"
+    }
+  ],
+  "meta": {
+    "consumer_id": "sendoeth_moderate_consumer",
+    "content_hash": "a9d6d3ea5aa92e13753b3db297f2be2ed638c327fc2c5a9eccef0940c714ef23",
+    "generated_at": "2026-04-29T13:47:25Z",
+    "generator_version": "1.0.0",
+    "report_id": "CCG-A9D6D3EA5AA9",
+    "risk_tier": "MODERATE"
+  },
+  "readiness_round_trip": {
+    "check_details": [
+      {
+        "check_id": "C01",
+        "score": 0.8571,
+        "summary": "Trust Pre-Check: WARN (6/7 sub-checks passed)",
+        "verdict": "WARN"
+      },
+      {
+        "check_id": "C02",
+        "score": 0.875,
+        "summary": "Backtest Viability: WARN (7/8 sub-checks passed)",
+        "verdict": "WARN"
+      },
+      {
+        "check_id": "C03",
+        "score": 1.0,
+        "summary": "Calibration Adequacy: PASS (8/8 sub-checks passed)",
+        "verdict": "PASS"
+      },
+      {
+        "check_id": "C04",
+        "score": 1.0,
+        "summary": "Monitoring Wiring: PASS (8/8 sub-checks passed)",
+        "verdict": "PASS"
+      },
+      {
+        "check_id": "C05",
+        "score": 1.0,
+        "summary": "Configuration Consistency: PASS (10/10 sub-checks passed)",
+        "verdict": "PASS"
+      },
+      {
+        "check_id": "C06",
+        "score": 1.0,
+        "summary": "Volume Sufficiency: PASS (4/4 sub-checks passed)",
+        "verdict": "PASS"
+      },
+      {
+        "check_id": "C07",
+        "score": 1.0,
+        "summary": "Proof Freshness: PASS (5/5 sub-checks passed)",
+        "verdict": "PASS"
+      }
+    ],
+    "checks_failed": 0,
+    "checks_passed": 5,
+    "checks_warned": 2,
+    "grade": "A",
+    "hard_gate_triggered": false,
+    "overall_score": 0.86,
+    "verdict": "READY"
+  },
+  "risk_tier_comparison": {
+    "AGGRESSIVE": {
+      "accuracy_floor": 0.447,
+      "confidence_floor": 0.7,
+      "drift_check_interval_hours": 24,
+      "escalation_policy": "ALERT_ONLY",
+      "excluded_symbols": [],
+      "freshness_max_hours": 48,
+      "integration_mode": "AUTOMATED",
+      "max_position_pct": 0.0146,
+      "symbol_filter": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "LINK"
+      ]
+    },
+    "CONSERVATIVE": {
+      "accuracy_floor": 0.4967,
+      "confidence_floor": 0.9,
+      "drift_check_interval_hours": 6,
+      "escalation_policy": "AUTO_PAUSE_ON_DEGRADED",
+      "excluded_symbols": [
+        "SOL"
+      ],
+      "freshness_max_hours": 12,
+      "integration_mode": "SEMI_AUTOMATED",
+      "max_position_pct": 0.0036,
+      "symbol_filter": [
+        "BTC",
+        "ETH",
+        "LINK"
+      ]
+    },
+    "MODERATE": {
+      "accuracy_floor": 0.4719,
+      "confidence_floor": 0.8,
+      "drift_check_interval_hours": 12,
+      "escalation_policy": "MANUAL_REVIEW",
+      "excluded_symbols": [],
+      "freshness_max_hours": 24,
+      "integration_mode": "AUTOMATED",
+      "max_position_pct": 0.0073,
+      "symbol_filter": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "LINK"
+      ]
+    }
+  },
+  "schema_version": "1.0.0",
+  "source_artifacts": [
+    {
+      "content_hash": "7354bfec5785f10c3edd06c74e1166eb5bf049b5d7c4aa092065c253d8d56f68",
+      "name": "producer_manifest",
+      "path": "/home/postfiat/pf-consumer-config-generator/producer_fixtures/sendoeth/producer_manifest.json"
+    }
+  ]
+}

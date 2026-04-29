@@ -1,0 +1,60 @@
+{
+  "producer_id": "weak_signals",
+  "display_name": "Weak Signals (limited coverage)",
+  "resolution": {
+    "total_signals": 800,
+    "resolved_signals": 650,
+    "unresolved_signals": 150,
+    "resolution_rate": 0.8125,
+    "accuracy": {
+      "overall": 0.5077,
+      "lower_ci": 0.4689,
+      "upper_ci": 0.5464,
+      "n": 650
+    },
+    "per_symbol": {
+      "BTC": {"accuracy": 0.5354, "n": 325, "brier": 0.2488},
+      "ETH": {"accuracy": 0.4800, "n": 325, "brier": 0.2510}
+    },
+    "karma": {
+      "net": 0.000412,
+      "direction": "POSITIVE"
+    },
+    "base_rate": 0.5077,
+    "symbol_coverage": ["BTC", "ETH"]
+  },
+  "calibration": {
+    "ece": 0.062,
+    "mce": 0.14,
+    "brier_score": 0.2499,
+    "reliability": 0.0028,
+    "resolution": 0.0005,
+    "verdict": "OVERCONFIDENT",
+    "trustworthy": false,
+    "confidence_quality": "FAIR",
+    "populated_bins": 4,
+    "total_bins": 10,
+    "recalibration_method": "platt"
+  },
+  "trust": {
+    "verdict": "ADOPT_WITH_CAVEATS",
+    "composite_trust_score": 0.558,
+    "grade": "C",
+    "dimensions": {
+      "operational_health": {"score": 0.65, "grade": "C", "weight": 0.25},
+      "proof_integrity": {"score": 0.40, "grade": "D", "weight": 0.25},
+      "schema_compliance": {"score": 0.90, "grade": "A", "weight": 0.15},
+      "consumption_track_record": {"score": 0.42, "grade": "D", "weight": 0.20},
+      "artifact_currency": {"score": 0.50, "grade": "C", "weight": 0.15}
+    },
+    "risk_factors": 4,
+    "risk_severities": {"HIGH": 1, "MEDIUM": 2, "LOW": 1}
+  },
+  "metadata": {
+    "first_signal": "2026-03-25T00:00:00Z",
+    "last_signal": "2026-04-27T00:00:00Z",
+    "days_active": 33,
+    "signal_cadence_hours": 1.0,
+    "protocol_version": "1.0.0"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "producer_id": "new_producer",
+  "display_name": "New Producer (beta signals)",
+  "resolution": {
+    "total_signals": 200,
+    "resolved_signals": 180,
+    "unresolved_signals": 20,
+    "resolution_rate": 0.90,
+    "accuracy": {
+      "overall": 0.5389,
+      "lower_ci": 0.4625,
+      "upper_ci": 0.6138,
+      "n": 180
+    },
+    "per_symbol": {
+      "BTC": {"accuracy": 0.5444, "n": 90, "brier": 0.2622},
+      "ETH": {"accuracy": 0.5333, "n": 90, "brier": 0.2674}
+    },
+    "karma": {
+      "net": 0.0021,
+      "direction": "POSITIVE"
+    },
+    "base_rate": 0.5389,
+    "symbol_coverage": ["BTC", "ETH"]
+  },
+  "calibration": {
+    "ece": 0.082,
+    "mce": 0.15,
+    "brier_score": 0.268,
+    "reliability": 0.0035,
+    "resolution": 0.0012,
+    "verdict": "OVERCONFIDENT",
+    "trustworthy": false,
+    "confidence_quality": "FAIR",
+    "populated_bins": 4,
+    "total_bins": 10,
+    "recalibration_method": "platt"
+  },
+  "forensics": {
+    "total_signals_traced": 50,
+    "fate_changes": 15,
+    "fate_change_rate": 0.30,
+    "overall_pass_rate": 0.70,
+    "chi_squared_p_value": 0.045,
+    "failure_modes": 3,
+    "most_impactful_gate": "duration_gate",
+    "symbol_fate_rates": {
+      "BTC": 0.28,
+      "ETH": 0.32
+    }
+  },
+  "trust": {
+    "verdict": "ADOPT_WITH_CAVEATS",
+    "composite_trust_score": 0.520,
+    "grade": "C",
+    "dimensions": {
+      "operational_health": {"score": 0.55, "grade": "C", "weight": 0.25},
+      "proof_integrity": {"score": 0.40, "grade": "D", "weight": 0.25},
+      "schema_compliance": {"score": 0.85, "grade": "A", "weight": 0.15},
+      "consumption_track_record": {"score": 0.35, "grade": "D", "weight": 0.20},
+      "artifact_currency": {"score": 0.45, "grade": "D", "weight": 0.15}
+    },
+    "risk_factors": 4,
+    "risk_severities": {"HIGH": 1, "MEDIUM": 2, "LOW": 1}
+  },
+  "metadata": {
+    "first_signal": "2026-04-01T00:00:00Z",
+    "last_signal": "2026-04-25T00:00:00Z",
+    "days_active": 24,
+    "signal_cadence_hours": 2.0,
+    "protocol_version": "1.0.0"
+  }
+}

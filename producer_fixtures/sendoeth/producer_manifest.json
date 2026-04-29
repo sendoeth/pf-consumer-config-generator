@@ -1,0 +1,80 @@
+{
+  "producer_id": "sendoeth",
+  "display_name": "sendoeth (regime signals)",
+  "registry_url": "https://github.com/sendoeth/pf-discovery-protocol",
+  "proof_surface_url": "https://github.com/sendoeth/post-fiat-signals/blob/main/proof_surface.json",
+  "proof_surface_hash": "4d4141e",
+  "resolution": {
+    "total_signals": 2492,
+    "resolved_signals": 2128,
+    "unresolved_signals": 364,
+    "resolution_rate": 0.8539,
+    "accuracy": {
+      "overall": 0.5146,
+      "lower_ci": 0.4967,
+      "upper_ci": 0.5324,
+      "n": 2128
+    },
+    "per_symbol": {
+      "BTC": {"accuracy": 0.5132, "n": 532, "brier": 0.250082},
+      "ETH": {"accuracy": 0.5226, "n": 532, "brier": 0.247104},
+      "SOL": {"accuracy": 0.4962, "n": 532, "brier": 0.248814},
+      "LINK": {"accuracy": 0.5263, "n": 532, "brier": 0.246409}
+    },
+    "karma": {
+      "net": 0.003552,
+      "direction": "POSITIVE"
+    },
+    "base_rate": 0.5146,
+    "symbol_coverage": ["BTC", "ETH", "SOL", "LINK"]
+  },
+  "calibration": {
+    "ece": 0.008156,
+    "mce": 0.097,
+    "brier_score": 0.24898,
+    "reliability": 0.000074,
+    "resolution": 0.000659,
+    "verdict": "UNDIFFERENTIATED",
+    "trustworthy": true,
+    "confidence_quality": "EXCELLENT",
+    "populated_bins": 3,
+    "total_bins": 10,
+    "recalibration_method": "isotonic"
+  },
+  "forensics": {
+    "total_signals_traced": 100,
+    "fate_changes": 51,
+    "fate_change_rate": 0.51,
+    "overall_pass_rate": 0.49,
+    "chi_squared_p_value": 0.000001,
+    "failure_modes": 5,
+    "most_impactful_gate": "confidence_floor",
+    "symbol_fate_rates": {
+      "BTC": 0.48,
+      "ETH": 0.44,
+      "SOL": 0.64,
+      "LINK": 0.48
+    }
+  },
+  "trust": {
+    "verdict": "ADOPT_WITH_CAVEATS",
+    "composite_trust_score": 0.624588,
+    "grade": "C",
+    "dimensions": {
+      "operational_health": {"score": 0.722312, "grade": "B", "weight": 0.25},
+      "proof_integrity": {"score": 0.149539, "grade": "F", "weight": 0.25},
+      "schema_compliance": {"score": 1.0, "grade": "A", "weight": 0.15},
+      "consumption_track_record": {"score": 0.8425, "grade": "B", "weight": 0.20},
+      "artifact_currency": {"score": 0.5875, "grade": "C", "weight": 0.15}
+    },
+    "risk_factors": 6,
+    "risk_severities": {"HIGH": 2, "MEDIUM": 2, "LOW": 2}
+  },
+  "metadata": {
+    "first_signal": "2026-03-19T00:00:00Z",
+    "last_signal": "2026-04-27T00:00:00Z",
+    "days_active": 39,
+    "signal_cadence_hours": 0.25,
+    "protocol_version": "1.0.0"
+  }
+}
